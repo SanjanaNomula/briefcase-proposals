@@ -28,13 +28,13 @@ Add this to the Claude Desktop MCP configuration, replacing the path with the fu
 }
 ```
 
-Restart Claude Desktop. Available MCP tools: `get_business_profile`, `list_proposals`, `create_proposal`, `update_proposal`, and `publish_proposal`. Drafts stay private until published.
+Restart Claude Desktop. On a deployed instance, use `https://your-service.onrender.com/mcp` as the remote MCP endpoint; add `Authorization: Bearer <BRIEFCASE_ADMIN_PASSWORD>` for proposal changes. Available MCP tools: `get_business_profile`, `list_proposals`, `create_proposal`, `update_proposal`, and `publish_proposal`. Drafts stay private until published.
 
 ## Deploy it
 
 Deploy as a Node 20+ web service and attach persistent disk storage at the `data/` directory. Set `PORT` if required and set `BRIEFCASE_BASE_URL` to the public HTTPS URL. `render.yaml` is a Render starting point. The app serves its MCP endpoint at `/mcp` and published proposal pages at `/p/{id}`.
 
-This starter has no sign-in or access control. Keep the service private and use fictional sample data until authentication is added before handling real client proposals.
+The public dashboard is read-only. Set `BRIEFCASE_ADMIN_PASSWORD` in the host environment to enable owner sign-in for editing and access to drafts. Public API and MCP reads expose only published proposals; MCP write calls require `Authorization: Bearer <BRIEFCASE_ADMIN_PASSWORD>`. Do not use the free demo for real client data: its local file storage may reset when the service restarts.
 
 ## Included
 
