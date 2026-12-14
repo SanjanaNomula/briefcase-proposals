@@ -1,0 +1,8 @@
+{
+  "name": "briefcase-consultant-proposals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A no-AI proposal workspace for independent consultants, connected to Claude through MCP.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}
